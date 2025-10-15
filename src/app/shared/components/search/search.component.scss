@@ -1,0 +1,20 @@
+@use '../../../styles/_variables' as *;
+
+.search {
+  display: flex;
+  align-items: center;
+  max-width: 350px;
+  position: relative;
+
+  &__input {
+    padding: 10px 30px 10px 10px;
+    width: 40vw;
+    border-radius: 5px;
+  }
+
+  &__icon {
+    position: absolute;
+    right: 5px;
+    color: $light-grey-color;
+  }
+}

@@ -1,0 +1,130 @@
+<div class="movie">
+  <div class="container">
+    <div class="movie__img">
+      @if (movie?.primaryImage) {
+        <img
+          [src]="movie?.primaryImage?.url"
+          alt="No image"
+          loading="lazy"
+        />
+      } @else {
+        <img src="images/logo.png" alt="imbd" loading="lazy"/>
+      }
+    </div>
+    <div class="movie__description">
+      <div class="movie__title">{{ movie?.primaryTitle }}</div>
+      <div class="movie__rating">
+        @if (movie?.rating && movie?.rating?.aggregateRating) {
+          @for (star of
+            [].constructor(Math.floor(movie?.rating?.aggregateRating || 0)); track
+            $index) {
+            <mat-icon fontIcon="star"></mat-icon>
+          }
+          @if (!Number.isInteger(movie?.rating?.aggregateRating)) {
+            <mat-icon fontIcon="star_half"></mat-icon>
+          }
+          <div class="movie__rating-number">
+            {{ movie?.rating?.aggregateRating }} (votes:
+            {{ movie?.rating?.voteCount }})
+          </div>
+        }
+      </div>
+      <div class="movie__year">
+        @if(movie?.startYear) {
+          <span class="title">year: </span>
+          {{ movie?.startYear}}
+        }
+      </div>
+      <div class="movie__directors">
+        @if(movie?.directors) {
+          <span class="title">directors: </span>
+          @for(director of movie?.directors; track director.id){
+            {{director?.displayName}}
+            @if($index + 1 === movie?.directors?.length) {
+              <span>.</span>
+            } @else {
+              <span>,&nbsp;</span>
+            }
+          }
+        }
+      </div>
+      <div class="movie__genres">
+        @if(movie?.genres) {
+          <span class="title">genres: </span>
+          @for(genres of movie?.genres; track genres){
+            {{genres}}
+            @if($index + 1 === movie?.genres?.length) {
+              <span>.</span>
+            } @else {
+              <span>,&nbsp;</span>
+            }
+          }
+        }
+      </div>
+      <div class="movie__interests">
+        @if(movie?.interests) {
+          <span class="title">interests: </span>
+          @for(interests of movie?.interests; track interests.id){
+            {{interests?.name}}
+            @if($index + 1 === movie?.interests?.length) {
+              <span>.</span>
+            } @else {
+              <span>,&nbsp;</span>
+            }
+          }
+        }
+      </div>
+      <div class="movie__country">
+        @if(movie?.originCountries) {
+          <span class="title">country: </span>
+          @for(country of movie?.originCountries; track $index){
+            {{country?.name}}
+            @if($index + 1 === movie?.originCountries?.length) {
+              <span>.</span>
+            } @else {
+              <span>,&nbsp;</span>
+            }
+          }
+        }
+      </div>
+      <div class="movie__plot">
+        @if(movie?.plot) {
+          <span class="title">plot: </span>
+          {{movie?.plot}}
+        }
+      </div>
+      <div class="movie__time">
+        @if(movie?.runtimeSeconds) {
+          <span class="title">duration: </span>
+          {{movie?.runtimeSeconds | durationPipe}}
+        }
+      </div>
+      <div class="movie__actors">
+        @if(movie?.stars) {
+          <span class="title">stars: </span>
+          @for(star of movie?.stars; track $index){
+            {{star?.displayName}}
+            @if($index + 1 === movie?.stars?.length) {
+              <span>.</span>
+            } @else {
+              <span>,&nbsp;</span>
+            }
+          }
+        }
+      </div>
+      <div class="movie__writers">
+        @if(movie?.writers) {
+          <span class="title">writers: </span>
+          @for(writer of movie?.writers; track writer.id){
+            {{writer?.displayName}}
+            @if($index + 1 === movie?.writers?.length) {
+              <span>.</span>
+            } @else {
+              <span>,&nbsp;</span>
+            }
+          }
+        }
+      </div>
+    </div>
+  </div>
+</div>

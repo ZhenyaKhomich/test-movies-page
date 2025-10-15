@@ -1,0 +1,16 @@
+<div class="movies">
+  <div class="container">
+    <div class="movies__wrap">
+      @if (movies().length > 0 || loading()) {
+        @if(loading()) {
+          <app-loader></app-loader>
+        }
+        @for (movie of movies() | displayedCountedElementsPipe : 20; track movie.id; let i = $index) {
+          <movie-card [movie]="movie"></movie-card>
+        }
+      } @else {
+        <div class="movies__no-results"></div>
+      }
+    </div>
+  </div>
+</div>

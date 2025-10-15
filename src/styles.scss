@@ -1,1 +1,37 @@
-/* You can add global styles to this file, and also import other style files */
+@use './app/styles/_variables' as *;
+
+html, body {
+  padding: 0;
+  margin: 0;
+
+}
+
+app-layout {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100vh;
+
+  app-movie {
+    background-color: $black-color;
+  }
+
+  app-movies, app-movie {
+    height: 100%;
+    flex: 1;
+  }
+}
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.logo {
+  width: 100px;
+  img {
+    width: 100%;
+  }
+}
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }

@@ -1,0 +1,25 @@
+@use '../../../styles/_variables' as *;
+
+.loader {
+  position: absolute;
+  top: 50%;
+
+  &__element {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 15px solid $black-color;
+    border-top-color: $yellow-color;
+    border-bottom-color: $yellow-color;
+    animation: spin 2s linear infinite;
+  }
+
+  @keyframes spin {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+}

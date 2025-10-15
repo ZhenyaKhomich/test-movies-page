@@ -1,0 +1,35 @@
+<div class="movie">
+  <a (click)="watchMovieInformation(movie()?.id)">
+    <div class="movie__img">
+      @if (movie()?.primaryImage) {
+        <img
+          [src]="movie()?.primaryImage?.url"
+          alt="No image"
+          loading="lazy"
+        />
+      } @else {
+        <img src="images/logo.png" alt="imbd" loading="lazy"/>
+      }
+    </div>
+    <div class="movie__description">
+      <div class="movie__title">{{ movie()?.primaryTitle }}</div>
+      <div class="movie__rating">
+        @if (movie()?.rating && movie()?.rating?.aggregateRating) {
+          @for (star of
+            [].constructor(Math.floor(movie()?.rating?.aggregateRating || 0)); track
+            $index) {
+            <mat-icon fontIcon="star"></mat-icon>
+          }
+          @if (!Number.isInteger(movie()?.rating?.aggregateRating)) {
+            <mat-icon fontIcon="star_half"></mat-icon>
+          }
+          <div class="movie__rating-number">
+            {{ movie()?.rating?.aggregateRating }} (votes:
+            {{ movie()?.rating?.voteCount }})
+          </div>
+          <div class="movie__year">{{ movie()?.startYear}} year</div>
+        }
+      </div>
+    </div>
+  </a>
+</div>
